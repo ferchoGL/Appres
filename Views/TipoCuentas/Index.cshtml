@@ -1,0 +1,69 @@
+﻿@model IEnumerable<TipoCuentaModel>
+@{
+    ViewData["Title"] = "Tipos de Cuentas";
+}
+
+<h1>Tipos de Cuentas</h1>
+<h5>Préstamos, tarjetaas de crédito, etc</h5>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Añadir Tipo de Cuenta</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="reordenable">
+        @foreach (var tipoCuenta in Model)
+        {
+            <tr>
+                <td>@tipoCuenta.Nombre</td>
+                <td>
+                    <input type="hidden" value="@tipoCuenta.Id" class="ids" />
+                    <a asp-action="Editar" asp-route-id="@tipoCuenta.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Borrar" asp-route-id="@tipoCuenta.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        const urlOrdenar = '@Url.Action("Ordenar")';
+
+        $(function(){
+            $("#reordenable").sortable({
+                stop : async function(e, ui){
+                    await actualizarOrdenes();
+                }
+            });
+            
+            async function actualizarOrdenes(){
+                const ids = obtenerIdsDeElementos();
+                await enviarIdsBackEnd(ids);
+            };
+
+
+            function obtenerIdsDeElementos(){
+                const ids = $(".ids").map(function(){
+                    return $(this).val();
+                }).get();
+                return ids;
+            };
+
+            async function enviarIdsBackEnd(ids){
+                var data = JSON.stringify(ids);
+                await fetch(urlOrdenar,{
+                    method : 'POST',
+                    body : data,
+                    headers: {
+                        'Content-Type' : 'application/json'
+                    }
+                });
+            };
+        });
+    </script>
+}

@@ -1,0 +1,28 @@
+﻿@model RecuperarViewModel
+@{
+    ViewData["Title"] = "Reinicia tu contraseña";
+}
+<h1>Reinicia tu contraseña</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Recuperar">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CodigoReset"/>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control"/>
+                <span class="text-danger" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control"/>
+                <span class="text-danger" asp-validation-for="Password"></span>
+            </div>
+
+            <button class="btn btn-primary">Reset</button>
+
+        </form>
+    </div>
+</div>

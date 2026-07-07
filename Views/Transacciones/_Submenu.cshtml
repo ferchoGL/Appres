@@ -1,0 +1,21 @@
+﻿@model SubMenuTransaccionesModel
+@{
+
+}
+<ul class="nav nav-pills nav-fill mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model == SubMenuTransaccionesModel.Diario ? "active" : null)" asp-action="Index">Diario</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model == SubMenuTransaccionesModel.Semanal ? "active" : null)" asp-action="Semanal">Semanal</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model == SubMenuTransaccionesModel.Mensual ? "active" : null)" asp-action="Mensual">Mensual</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model == SubMenuTransaccionesModel.Excel ? "active" : null)" asp-action="Excel">Excel</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model == SubMenuTransaccionesModel.Calendario ? "active" : null)" asp-action="Calendario">Calendario</a>
+    </li>
+</ul>

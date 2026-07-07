@@ -1,0 +1,57 @@
+﻿@model PaginacionRespuesta<CategoriaModel>
+@{
+    ViewData["Title"] = "Categorias";
+}
+
+<h1>Categorias</h1>
+<h5>Nos permite identificar de donde vienen nuestros ingresos y en que lo gastamos.</h5>
+
+<a class="btn btn-primary" asp-action="Crear">Crear Categoria</a>
+<div class="row">
+    <label>Cantidad de registros:</label>
+    <div class="mb-3 col-auto">
+        <select asp-for="@Model.RecordsPorPagina" id="cantidadRecords" class="form-select">
+            <option>3</option>
+            <option>5</option>
+            <option>10</option>
+            <option>15</option>
+            <option>20</option>
+        </select>
+    </div>
+</div>
+<partial name="_Paginacion" />
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var categoria in Model.Elementos)
+        {
+            <tr>
+                <td>@categoria.Nombre</td>
+                <td>@categoria.TipoTransaccionId.ToString()</td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@categoria.Id" class="btn btn-secondary">Editar</a>
+                    <a asp-action="Borrar" asp-route-id="@categoria.Id" class="btn btn-danger">Borrar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Cantidad de categorias: @Model.CantidadTotalRecords</h3>
+<h3>Cantidad de paginas: @Model.CantidadTotalPaginas</h3>
+
+@section Scripts{
+    <script>
+        $('#cantidadRecords').change(function(){
+            const recordsPorPagina = $(this).val();
+            location.href = `/Categorias/Index/?pagina=1&recordsPorPagina=${recordsPorPagina}`;
+        })
+    </script>
+}

@@ -1,0 +1,54 @@
+﻿@model ReporteMensualViewModel
+@{
+    ViewData["Title"] = "Reporte Mensual";
+    int añoAnterior = Model.Año - 1;
+    int añoSiguiente = Model.Año + 1;
+
+    var modeloMontos = new ResumenMontosViewModel()
+    {
+        Ingresos = Model.Ingresos,
+        Gastos = Model.Gastos,
+        Total = Model.Total
+    };
+}
+<partial name="_Submenu" model="SubMenuTransaccionesModel.Mensual" />
+
+<h4>
+    <a asp-route-año="@añoAnterior" class="btn btn-secondary">
+        <i class="bi-chevron-left"></i>
+    </a>
+    @Model.Año
+    <a asp-route-año="@añoSiguiente" class="btn btn-secondary">
+        <i class="bi-chevron-right"></i>
+    </a>
+</h4>
+
+<partial name="_ResumenMontos" model="@modeloMontos" />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mes</th>
+            <th>Ingresos</th>
+            <th>Gastos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var transacciones in Model.TransaccionesPorMes)
+        {
+            <tr>
+                <td>
+                    <a asp-action="Index" asp-route-año="@Model.Año" asp-route-mes="@transacciones.Mes">
+                        @transacciones.FechaReferencia.ToString("MMM")
+                    </a>
+                </td>
+                <td class="activo">
+                    @transacciones.Ingresos
+                </td>
+                <td class="pasivo">
+                    @transacciones.Gastos
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

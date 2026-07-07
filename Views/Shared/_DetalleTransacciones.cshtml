@@ -1,0 +1,71 @@
+﻿@model ReporteTransaccionesModel
+@{
+    var modeloMontos = new ResumenMontosViewModel()
+            {
+                Gastos = Model.BalanceRetiros,
+                Ingresos = Model.BalanceDepositos,
+                Total = Model.BalanceTotal
+            };
+}
+
+<partial name="_NavegacionTransacciones" model="Model.FechaInicio"/>
+
+<partial name="_ResumenMontos" model="@modeloMontos"/>
+
+<div class"totales-container mb-3">
+    @if (Model.TransaccionesPorFecha.Count() == 0)
+    {
+        <h5>No hay datos para mostrar</h5>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var transacciones in Model.TransaccionesPorFecha)
+                {
+                    <tr class="table-secondary">
+                        <td colspan="3">
+                            <strong>@transacciones.FechaTransaccion.Day</strong>
+                            <span class="badge bg-secondary">@transacciones.FechaTransaccion.ToString("ddd")</span>
+                        </td>
+                        <td class="activo">
+                            @transacciones.BalanceDepositos.ToString("N")
+                        </td>
+                        <td class="pasivo">
+                            @transacciones.BalanceRetiros.ToString("N")
+                        </td>
+                    </tr>
+
+                    @foreach (var transaccion in transacciones.Transacciones)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Editar" asp-controller="Transacciones" asp-route-id="@transaccion.Id" asp-route-urlRetorno="@ViewBag.UrlRetorno" class="btn btn-primary">
+                                    <i class="bi-pencil-fill"></i>
+                                </a>
+                            </td>
+                            <td>@transaccion.Categoria</td>
+                            <td>@transaccion.Cuenta</td>
+                            <td class="activo">
+                                @(transaccion.TipoTransaccionId == TipoOperacionModel.Ingreso ? transaccion.Monto.ToString("N") : null)
+                            </td>
+                            <td class="pasivo">
+                                @(transaccion.TipoTransaccionId == TipoOperacionModel.Gasto ? transaccion.Monto.ToString("N") : null)
+                            </td>
+                        </tr>
+                    }
+                            ;
+
+                }
+                ;
+        </table>
+    }
+</div>

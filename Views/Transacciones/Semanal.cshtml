@@ -1,0 +1,43 @@
+﻿@model ReporteSemanalViewModel
+@{
+    ViewData["Title"] = "Reporte Semanal";
+    string FormatearFecha(DateTime fecha)
+    {
+        return fecha.ToString("MM.dd");
+    }
+
+    var modeloMontos = new ResumenMontosViewModel()
+            {
+                Ingresos = Model.Ingresos,
+                Gastos = Model.Gastos,
+                Total = Model.Total
+            };
+}
+<partial name="_Submenu" model="SubMenuTransaccionesModel.Semanal" />
+<partial name="_NavegacionTransacciones" model="Model.FechaReferencia" />
+<partial name="_ResumenMontos" model="@modeloMontos" />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Semana</th>
+            <th>Ingresos</th>
+            <th>Gastos</th>
+        </tr>
+    </thead>
+    @foreach (var transacciones in Model.TransaccionesPorSemana.OrderByDescending(x => x.Semana))
+    {
+        <tr>
+            <td>
+                <a asp-action="Index" asp-route-año="@Model.FechaReferencia.Year" asp-route-mes="@Model.FechaReferencia.Month">@FormatearFecha(transacciones.FechaInicio) - @FormatearFecha(transacciones.FechaFin)</a>
+            </td>
+
+            <td class="activo">
+                @transacciones.Ingresos
+            </td>
+            <td class="pasivo">
+                @transacciones.Gastos
+            </td>
+        </tr>
+    }
+</table>

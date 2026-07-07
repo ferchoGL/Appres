@@ -1,0 +1,12 @@
+﻿@model DateTime
+
+
+<h4>
+    <a asp-route-mes="@ViewBag.MesAnterior" asp-route-año="@ViewBag.AñoAnterior" class="btn btn-secondary">
+        <i class="bi-chevron-left"></i>
+    </a>
+    @Model.ToString("MMMM yyyy")
+    <a asp-route-mes="@ViewBag.MesSiguiente" asp-route-año="@ViewBag.AñoSiguiente" class="btn btn-secondary">
+        <i class="bi-chevron-right"></i>
+    </a>
+</h4>

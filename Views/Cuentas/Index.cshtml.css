@@ -1,0 +1,20 @@
+﻿
+.cuentas-accordion button {
+    color: black !important;
+    font-size: 20px;
+}
+
+    .cuentas-accordion button > span {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+.cuentas-accordion ul li {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cuentas-accordion .accordion-collapse {
+    font-size: 18px;
+}

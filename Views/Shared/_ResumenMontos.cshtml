@@ -1,0 +1,26 @@
+﻿@model ResumenMontosViewModel
+
+<div>
+    <div>
+        <strong>Depósitos</strong>
+    </div>
+    <div class="activo">
+        @Model.Ingresos.ToString("N")
+    </div>
+</div>
+<div>
+    <div>
+        <strong>Retiros</strong>
+    </div>
+    <div class="pasivo">
+        @Model.Gastos.ToString("N")
+    </div>
+</div>
+<div>
+    <div>
+        <strong>Balance</strong>
+    </div>
+    <div class="@((Model.Ingresos - Model.Gastos) >= 0 ? "activo" : "pasivo")">
+        @Model.Total.ToString("N")
+    </div>
+</div>

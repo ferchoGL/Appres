@@ -1,0 +1,67 @@
+﻿@model TransaccionActualizarViewModel
+@{
+    ViewData["Title"] = "Editar Transaccion";
+}
+
+<h1>Editar Transaccion</h1>
+<h5>Las transacciones te permiten indicar tus ingresos y gastos.</h5>
+
+<form asp-action="Editar">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="MontoAnterior" />
+    <input type="hidden" asp-for="CuentaIdAnterior" />
+    <input type="hidden" asp-for="UrlRetorno" />
+
+    <div class="mb-3">
+        <label asp-for="FechaTransaccion" class="form-label"></label>
+        <input asp-for="FechaTransaccion" class="form-control" />
+        <span asp-validation-for="FechaTransaccion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CuentaId" class="form-label"></label>
+        <select asp-for="CuentaId" asp-items="Model.Cuentas" class="form-select"></select>
+        <span asp-validation-for="CuentaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoTransaccionId" class="form-label"></label>
+        <select asp-for="TipoTransaccionId" asp-items="Html.GetEnumSelectList<TipoOperacionModel>()" class="form-select"></select>
+        <span asp-validation-for="TipoTransaccionId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoriaId" class="form-label"></label>
+        <select asp-for="CategoriaId" asp-items="Model.Categorias" class="form-select"></select>
+        <span asp-validation-for="CategoriaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Monto" class="form-label"></label>
+        <input asp-for="Monto" class="form-control" />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Nota" class="form-label"></label>
+        <textarea asp-for="Nota" class="form-control"></textarea>
+        <span asp-validation-for="Nota" class="text-danger"></span>
+    </div>
+
+
+    <button class="btn btn-primary">Actualizar</button>
+    <button asp-action="Borrar" asp-route-id="@Model.Id" asp-route-urlRetorno="@Model.UrlRetorno" class="btn btn-danger">Eliminar</button>
+    <a class="btn btn-secondary" asp-action="Cancelar" asp-route-urlRetorno="@Model.UrlRetorno">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/formularioTransacciones.js"></script>
+    <script>
+        const urlObtenerCategorias = '@Url.Action("ObtenerCategorias")';
+        $(function(){
+           inicializarFormularioTransacciones(urlObtenerCategorias);
+        });
+    </script>
+}

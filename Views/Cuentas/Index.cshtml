@@ -1,0 +1,98 @@
+﻿@model IEnumerable<IndiceCuentasViewModel>
+@{
+    ViewData["Title"] = "Balance de Cuentas";
+
+    string FormatearBalance(decimal balance)
+    {
+        return Math.Abs(balance).ToString("N");
+    }
+
+    string ObtenerClaseBalance(decimal balance)
+    {
+        return balance >= 0 ? "activo" : "pasivo";
+    }
+}
+
+<h1>Balance de Cuentas</h1>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Crear Nuevo Balance</a>
+
+<div class="totales-container mb-3">
+    <div>
+        <div>
+            <strong>Activos</strong>
+        </div>
+        <div class="activo">
+            @FormatearBalance(@Model.Where(x => x.Balance > 0).Sum(x => x.Balance))
+        </div>
+    </div>
+
+    <div>
+        <div>
+            <strong>Pasivos</strong>
+        </div>
+        <div class="pasivo">
+            @FormatearBalance(@Model.Where(x => x.Balance < 0).Sum(x => x.Balance))
+        </div>
+    </div>
+
+    <div>
+        <div>
+            <strong>Total</strong>
+        </div>
+        <div class="@ObtenerClaseBalance(@Model.Sum(x => x.Balance))">
+            @Model.Sum(x => x.Balance)
+        </div>
+    </div>
+
+</div>
+
+<div class="accordion cuentas-accordion">
+    @foreach (var tipoCuenta in Model)
+    {
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="cabeceraUno">
+                @{
+                    var id = tipoCuenta.TipoCuenta.Replace(" ", "");
+                    var dataBSTarget = "#" + id;
+                    var claseTipoCuenta = ObtenerClaseBalance(tipoCuenta.Balance);
+                }
+
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="@dataBSTarget">
+                    <span class="mb-3">
+                        <span><strong>@tipoCuenta.TipoCuenta</strong></span>
+                        <span class="@claseTipoCuenta"><strong>@FormatearBalance(tipoCuenta.Balance)</strong></span>
+                    </span>
+                </button>
+            </h2>
+
+            <div id="@id" class="accordion-collapse collapse show">
+                <div>
+                    <ul class="list-group">
+                        @foreach (var cuenta in tipoCuenta.Cuentas)
+                        {
+                            var claseCuenta = ObtenerClaseBalance(cuenta.Balance);
+                            <li class="list-group-item">
+                                <span>
+                                    <strong>@cuenta.Nombre</strong>
+                                    <a asp-action="Editar" asp-route-id="@cuenta.Id" class="btn btn-primary">
+                                        <i class="bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-action="Borrar" asp-route-id="@cuenta.Id" class="btn btn-danger">
+                                        <i class="bi-trash-fill"></i>
+                                    </a>
+                                    <a asp-action="Detalles" asp-route-id="@cuenta.Id" class="btn btn-info">
+                                        <i class="bi bi-info-circle"></i>
+                                    </a>
+                                </span>
+                                <span class="@claseCuenta">@FormatearBalance(cuenta.Balance)</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>
+

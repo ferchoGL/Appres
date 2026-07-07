@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Reporte Calendario";
+}
+<partial name="_Submenu" model="SubMenuTransaccionesModel.Calendario" />
+
+<div id='calendar'></div>
+
+<div id="modalTransacciones" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Transacciones del día</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th id="modalTableFecha" colspan="2"></th>
+                            <th id="modalTableIngresos" class="activo"></th>
+                            <th id="modalTableGastos" class="pasivo"></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="modalTableBody"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/full-calendar/dist/index.global.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            var calendarioElemento = document.getElementById('calendar');
+            const calendario = new FullCalendar.Calendar(calendarioElemento, {
+                dayMaxEventRows: 3,
+                initialView: 'dayGridMonth',
+                events: '/Transacciones/ObtenerTransaccionesCalendario',
+                dateClick: async function(info){
+                    await obtenerTransaccionesPorFecha(info.dateStr);
+                }
+            });
+            calendario.render();
+        });
+
+        async function obtenerTransaccionesPorFecha(fecha){
+            const response = await fetch(`/Transacciones/ObtenerTransaccionesPorFecha?fecha=${fecha}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+
+            });
+            
+            const json = await response.json();
+            console.log(json);
+
+            let ingresos = 0;
+            let gastos = 0;
+            const tipoOperacionIngreso = 1;
+
+            const formatear = new Intl.NumberFormat('en-US',{
+                style: 'currency',
+                currency: 'USD'
+            });
+
+            const filas = json.map(transaccion => {
+                if (transaccion.tipoTransaccionId === tipoOperacionIngreso){
+                    ingresos += transaccion.monto;
+                }
+                else{
+                    gastos += transaccion.monto;
+                }
+                return `
+                <tr>
+                    <td>${transaccion.categoria}</td>
+                    <td>${transaccion.cuenta}</td>
+                    <td align="right" colspan="2" class="${transaccion.tipoTransaccionId === tipoOperacionIngreso ? 'activo' : 'pasivo'}">${formatear.format(transaccion.monto)}</td>
+                </tr>`;
+            });
+
+            $('#modalTableBody').html(filas.join(''));
+            $('#modalTableIngresos').html(formatear.format(ingresos));
+            $('#modalTableGastos').html(formatear.format(gastos));
+            $('#modalTableFecha').html(fecha);
+
+            const modalTransacciones = new bootstrap.Modal(document.getElementById('modalTransacciones'));
+            modalTransacciones.show();
+        }
+
+    </script>
+
+}

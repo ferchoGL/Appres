@@ -1,0 +1,8 @@
+﻿@model ReporteTransaccionesModel
+@{
+    ViewData["Title"] = "Detalles de la Cuenta";
+}
+<h1>Movimientos @ViewBag.Cuenta</h1>
+
+
+<partial name="_DetalleTransacciones" model="Model"/>
