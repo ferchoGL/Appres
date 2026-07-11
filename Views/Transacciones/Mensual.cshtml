@@ -11,8 +11,18 @@
         Total = Model.Total
     };
 }
-<partial name="_Submenu" model="SubMenuTransaccionesModel.Mensual" />
+@* ===========================
+   Submenu y navegación entre años
+   ===========================
+   - `_Submenu` es un partial que pinta la navegación contextual de reportes (indica la sección activa).
+   - Los botones de izquierda/derecha usan `asp-route-año` para inyectar el parámetro `año` en la URL.
+     Al no especificar `asp-action` ni `asp-controller`, el Tag Helper conserva la acción y controlador actuales
+     (por tanto la ruta resultante dependerá del contexto donde se renderiza la vista).
+   - Observación: usar nombres de parámetros con caracteres especiales (por ejemplo `año`) funciona,
+     pero considere usar `anio` para compatibilidad con herramientas externas o convenciones URL.
+*@
 
+<partial name="_Submenu" model="SubMenuTransaccionesModel.Mensual" />
 <h4>
     <a asp-route-año="@añoAnterior" class="btn btn-secondary">
         <i class="bi-chevron-left"></i>
@@ -23,7 +33,24 @@
     </a>
 </h4>
 
+@* ===========================
+   Resumen de totales
+   ===========================
+   - Se utiliza `_ResumenMontos` para mostrar ingresos/gastos/total. El partial recibe `modeloMontos` ya calculado.
+   - Separar este resumen en un partial mejora la reutilización y mantiene la vista enfocada en el layout.
+*@
 <partial name="_ResumenMontos" model="@modeloMontos" />
+
+@* ===========================
+   Tabla de meses
+   ===========================
+   - Itera `Model.TransaccionesPorMes` (colección producida por el servicio/repositorio).
+   - Cada fila ofrece un enlace que redirige a la acción `Index` (vista diaria) pasando `año` y `mes` mediante Tag Helpers:
+     `<a asp-action="Index" asp-route-año="@Model.Año" asp-route-mes="@transacciones.Mes">`.
+   - Las cantidades (`Ingresos`/`Gastos`) se muestran directamente; no se aplicó formateo ni localización aquí.
+   - Considerar aplicar formato numérico y cultura apropiada para presentación (por ejemplo `ToString("N")` o `DisplayTemplates`).
+   - Si el conjunto pudiera contener muchos años/meses, la paginación no aplica aquí, pero se recomienda mantener la eficiencia en la obtención de datos desde el repositorio.
+*@
 
 <table class="table">
     <thead>

@@ -1,9 +1,26 @@
-﻿@model PaginacionRespuesta
+﻿@* 
+    Partial: Paginación
+    Propósito: Renderizar controles de paginación para colecciones paginadas.
+    Modelo esperado: `PaginacionRespuesta` (contiene `Pagina`, `RecordsPorPagina`, `CantidadTotalRecords`, `CantidadTotalPaginas`, `BaseURL`).
+    Uso en el flujo MVC:
+    - El controlador construye y pasa un `PaginacionRespuesta` a la vista (o al partial), normalmente rellenando `BaseURL`
+      mediante `Url.Action()` u otra lógica para mantener la ruta y parámetros base.
+    - Este partial construye los enlaces de navegación añadiendo los parámetros `pagina` y `recordsPorPagina` a `BaseURL`.
+    - No realiza llamadas al servidor por sí mismo; los enlaces generados provocan navegaciones GET al controlador.
+*@
+@model PaginacionRespuesta
 @{
     var plantillaLink = string.Concat(Model.BaseURL, "?pagina={0}&recordsPorPagina={1}");
     var activarBtnAnterior = Model.Pagina > 1;
     var activarBtnSiguiente = Model.Pagina < Model.CantidadTotalPaginas;
 }
+@* ===========================
+   Navegación: lista de páginas
+   ===========================
+   - Los enlaces se crean con `string.Format(plantillaLink, ...)`.
+   - Se deshabilitan los controles 'Atras' / 'Adelante' cuando corresponde usando la clase `disabled`.
+   - Considerar añadir atributos ARIA (`aria-disabled`, `aria-current`) para mejorar accesibilidad.
+*@
 <nav>
     <ul class="pagination">
         <li class="page-item @(activarBtnAnterior ? null : "disabled")">

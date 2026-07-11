@@ -93,3 +93,4 @@ C:\Users\SWIFT 3\source\ASP.NET CORE\Appres\obj\Debug\net8.0\refint\Appres.dll
 C:\Users\SWIFT 3\source\ASP.NET CORE\Appres\obj\Debug\net8.0\Appres.pdb
 C:\Users\SWIFT 3\source\ASP.NET CORE\Appres\obj\Debug\net8.0\Appres.genruntimeconfig.cache
 C:\Users\SWIFT 3\source\ASP.NET CORE\Appres\obj\Debug\net8.0\ref\Appres.dll
+C:\Users\SWIFT 3\source\ASP.NET CORE\Appres\obj\Debug\net8.0\Appres.sourcelink.json

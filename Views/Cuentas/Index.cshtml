@@ -12,6 +12,14 @@
         return balance >= 0 ? "activo" : "pasivo";
     }
 }
+@* 
+    Vista: Balance de Cuentas
+    Propósito: presenta al usuario autenticado las cuentas agrupadas por tipo (modelo: IEnumerable<IndiceCuentasViewModel>),
+    mostrando totales por activos, pasivos y el total agregado; proporciona acciones para crear, editar, borrar y ver detalles.
+    El ViewModel usado (`IndiceCuentasViewModel`) es construido en el controlador (`CuentasController.Index`) agrupando
+    entidades de dominio en una colección lista-para-presentación.
+*@
+
 
 <h1>Balance de Cuentas</h1>
 
@@ -41,7 +49,7 @@
             <strong>Total</strong>
         </div>
         <div class="@ObtenerClaseBalance(@Model.Sum(x => x.Balance))">
-            @Model.Sum(x => x.Balance)
+            @FormatearBalance(@Model.Sum(x => x.Balance))
         </div>
     </div>
 
@@ -73,8 +81,8 @@
                         {
                             var claseCuenta = ObtenerClaseBalance(cuenta.Balance);
                             <li class="list-group-item">
+                                <strong>@cuenta.Nombre</strong>
                                 <span>
-                                    <strong>@cuenta.Nombre</strong>
                                     <a asp-action="Editar" asp-route-id="@cuenta.Id" class="btn btn-primary">
                                         <i class="bi-pencil-fill"></i>
                                     </a>
@@ -82,7 +90,7 @@
                                         <i class="bi-trash-fill"></i>
                                     </a>
                                     <a asp-action="Detalles" asp-route-id="@cuenta.Id" class="btn btn-info">
-                                        <i class="bi bi-info-circle"></i>
+                                        <i class="bi bi-info-square-fill"></i>
                                     </a>
                                 </span>
                                 <span class="@claseCuenta">@FormatearBalance(cuenta.Balance)</span>

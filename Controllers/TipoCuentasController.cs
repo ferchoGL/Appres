@@ -7,6 +7,18 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace Appres.Controllers
 {
+    /// <summary>
+    /// Controlador para gestionar los tipos de cuenta del usuario autenticado.
+    /// </summary>
+    /// <remarks>
+    /// - Todas las acciones requieren que el usuario esté autenticado gracias a <see cref="AuthorizeAttribute"/>.
+    /// - Este controlador no interactúa directamente con ASP.NET Core Identity para crear o validar usuarios.
+    ///   En su lugar obtiene el identificador del usuario autenticado mediante <see cref="IUsuariosService"/>, que
+    ///   lee las claims del <c>HttpContext</c> (normalmente pobladas por ASP.NET Core Identity durante el sign-in).
+    /// - Los repositorios de dominio usados en este controlador (por ejemplo <see cref="IRepositorioTipoCuentas"/>) son agnósticos
+    ///   a Identity: manejan datos de negocio (tipos de cuentas) y usan el identificador del usuario para filtrar/asegurar
+    ///   que cada operación afecte únicamente a los recursos pertenecientes al propietario.
+    /// </remarks>
     [Authorize]
     public class TipoCuentasController : Controller
     {
@@ -33,6 +45,14 @@ namespace Appres.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Procesa la creación de un nuevo tipo de cuenta asociado al usuario autenticado.
+        /// </summary>
+        /// <remarks>
+        /// - Antes de crear comprueba si ya existe un tipo de cuenta con el mismo nombre para ese usuario y añade
+        ///   un error de modelo si es necesario.
+        /// - Se fija el <c>UsuarioId</c> del tipo de cuenta para evitar que un usuario cree recursos en nombre de otro.
+        /// </remarks>
         [HttpPost]
         public async Task<IActionResult> Crear(TipoCuentaModel tipoCuenta)
         {
@@ -114,6 +134,10 @@ namespace Appres.Controllers
 
         }
 
+        /// <summary>
+        /// Acción usada por validación remota para comprobar si ya existe un tipo de cuenta con el mismo nombre.
+        /// </summary>
+        /// <returns>JSON con mensaje de error o <c>true</c> si no existe.</returns>
         [HttpGet]
         public async Task<IActionResult> VerificarExiste(string nombre, int id)
         {
@@ -126,6 +150,13 @@ namespace Appres.Controllers
             return Json(true);
         }
 
+        /// <summary>
+        /// Actualiza el orden de los tipos de cuenta para el usuario autenticado.
+        /// </summary>
+        /// <returns>Ok si se aplicó el nuevo orden; <c>Forbid</c> si alguno de los ids no pertenece al usuario.</returns>
+        /// <remarks>
+        /// - Valida que los ids enviados pertenezcan al usuario autenticado para evitar manipulación maliciosa desde el cliente.
+        /// </remarks>
         [HttpPost]
         public async Task<IActionResult> Ordenar([FromBody] int[] ids)
         {

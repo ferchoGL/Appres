@@ -1,4 +1,17 @@
-﻿@{
+﻿@* 
+    Vista: Reporte Calendario
+    Propósito: mostrar un calendario interactivo con los eventos de transacciones del usuario.
+    - Utiliza FullCalendar para renderizar los días con indicadores de transacciones.
+    - Al hacer click en una fecha se solicita al servidor el detalle de transacciones de ese día y se muestra un modal.
+    - Este partial no recibe un ViewModel fuerte; la información se obtiene dinámicamente desde los endpoints del controlador:
+      `/Transacciones/ObtenerTransaccionesCalendario` (para eventos) y `/Transacciones/ObtenerTransaccionesPorFecha` (para detalles).
+    Dependencias externas:
+    - FullCalendar (biblioteca js importada en la sección Scripts).
+    - Bootstrap (modal y estilos).
+    - Fetch API (nativo) y `Intl.NumberFormat` para formateo de montos.
+*@
+
+ @{
     ViewData["Title"] = "Reporte Calendario";
 }
 <partial name="_Submenu" model="SubMenuTransaccionesModel.Calendario" />
@@ -34,6 +47,8 @@
 </div>
 
 @section Scripts {
+    @* Import de FullCalendar: se espera el bundle UMD/global build en la ruta indicada.
+       Asegurarse de que los estilos CSS de FullCalendar también están incluidos en el layout o esta vista. *@
     <script src="~/lib/full-calendar/dist/index.global.js"></script>
 
     <script>
@@ -42,7 +57,10 @@
             const calendario = new FullCalendar.Calendar(calendarioElemento, {
                 dayMaxEventRows: 3,
                 initialView: 'dayGridMonth',
+                // `events` apunta al endpoint que devuelve los eventos en el formato esperado por FullCalendar.
+                // Ese endpoint debe devolver JSON con las propiedades que FullCalendar requiera (title, start, end, color, ...).
                 events: '/Transacciones/ObtenerTransaccionesCalendario',
+                // Al pulsar una fecha se solicita el detalle de transacciones de ese día y se muestra en un modal.
                 dateClick: async function(info){
                     await obtenerTransaccionesPorFecha(info.dateStr);
                 }
@@ -50,6 +68,16 @@
             calendario.render();
         });
 
+        /**
+         * Solicita al servidor las transacciones de una fecha concreta y actualiza el modal.
+         * Interacción con el servidor:
+         * - Endpoint: GET /Transacciones/ObtenerTransaccionesPorFecha?fecha={fecha}
+         * - Espera un JSON con las transacciones del día que incluya propiedades como:
+         *   tipoTransaccionId, monto, categoria, cuenta, etc.
+         * Notas:
+         * - Se usa `Intl.NumberFormat` para formatear los montos en la UI; actualmente está configurado a 'en-US' y 'USD'.
+         * - Sería recomendable manejar errores de red y respuestas no OK.
+         */
         async function obtenerTransaccionesPorFecha(fecha){
             const response = await fetch(`/Transacciones/ObtenerTransaccionesPorFecha?fecha=${fecha}`,{
                 method: 'GET',
@@ -66,11 +94,13 @@
             let gastos = 0;
             const tipoOperacionIngreso = 1;
 
+            // Formateador: actualmente en-US / USD. Considerar usar la cultura y divisa del usuario.
             const formatear = new Intl.NumberFormat('en-US',{
                 style: 'currency',
                 currency: 'USD'
             });
 
+            // Construcción de filas del modal a partir del JSON devuelto por el servidor.
             const filas = json.map(transaccion => {
                 if (transaccion.tipoTransaccionId === tipoOperacionIngreso){
                     ingresos += transaccion.monto;
@@ -86,11 +116,13 @@
                 </tr>`;
             });
 
+            // Inserta filas y totales en el modal.
             $('#modalTableBody').html(filas.join(''));
             $('#modalTableIngresos').html(formatear.format(ingresos));
             $('#modalTableGastos').html(formatear.format(gastos));
             $('#modalTableFecha').html(fecha);
 
+            // Muestra el modal usando la API de Bootstrap.
             const modalTransacciones = new bootstrap.Modal(document.getElementById('modalTransacciones'));
             modalTransacciones.show();
         }

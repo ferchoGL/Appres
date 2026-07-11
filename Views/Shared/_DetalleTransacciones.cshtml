@@ -1,4 +1,14 @@
-﻿@model ReporteTransaccionesModel
+﻿@* 
+    Vista parcial: Detalle de transacciones agrupadas por fecha.
+    Propósito: representar en formato tabular el reporte diario/por cuenta que genera `ReportesService`
+    (modelo: `ReporteTransaccionesModel`). Esta vista se utiliza como partial desde vistas de reportes
+    y combina navegación por fecha, resumen de montos y el listado de transacciones agrupadas por día.
+    - Recibe un `ReporteTransaccionesModel` que contiene: `FechaInicio`, `FechaFin`, `BalanceDepositos`, 
+      `BalanceRetiros`, `BalanceTotal` y `TransaccionesPorFecha` (colección agrupada por fecha).
+    - No modifica estado del servidor; ofrece enlaces de navegación y edición que preservan la URL de retorno
+      mediante `ViewBag.UrlRetorno`.
+*@
+@model ReporteTransaccionesModel
 @{
     var modeloMontos = new ResumenMontosViewModel()
             {
@@ -7,6 +17,7 @@
                 Total = Model.BalanceTotal
             };
 }
+
 
 <partial name="_NavegacionTransacciones" model="Model.FechaInicio"/>
 

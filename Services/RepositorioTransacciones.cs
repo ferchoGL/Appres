@@ -4,6 +4,17 @@ using Microsoft.Data.SqlClient;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación de <see cref="IRepositorioTransacciones"/> que utiliza Dapper y <see cref="SqlConnection"/> para acceder a SQL Server.
+    /// </summary>
+    /// <remarks>
+    /// - Usa consultas parametrizadas y procedimientos almacenados (cuando procede) para realizar operaciones contra la base de datos.
+    /// - Dapper se encarga de mapear el resultado de las consultas a los modelos POCO (por ejemplo <c>TransaccionModel</c>).
+    /// - Este repositorio forma parte de la capa de dominio/persistencia; no pertenece a ASP.NET Core Identity. Las responsabilidades
+    ///   de Identity (gestión de usuarios, hashing de contraseñas, generación de tokens, creación de principal/claims) las realizan
+    ///   los componentes de Identity y el UserStore. Aquí se espera recibir un <c>usuarioId</c> válido (por ejemplo obtenido a través
+    ///   de <see cref="IUsuariosService"/> que lee las claims del <c>HttpContext.User</c>) para filtrar datos por propietario.
+    /// </remarks>
     public interface IRepositorioTransacciones
     {
         Task Actualizar(TransaccionModel transaccion, decimal montoAnterior, int cuentaIdAnterior);

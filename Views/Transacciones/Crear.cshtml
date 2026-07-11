@@ -50,6 +50,19 @@
     <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
 </form>
 
+@* ===========================
+   Scripts
+   ===========================
+   - `_ValidationScriptsPartial` habilita la validación del lado cliente (jquery.validate + unobtrusive) si está configurada.
+   - Se incluye `~/js/formularioTransacciones.js` que contiene la función `inicializarFormularioTransacciones`.
+     Esa función registra un handler sobre `#TipoTransaccionId.change` que realiza una petición POST al endpoint
+     definido por `urlObtenerCategorias` para recuperar las categorías filtradas por tipo (AJAX).
+   - `urlObtenerCategorias` se obtiene robustamente con `@Url.Action("ObtenerCategorias")` para evitar rutas codificadas.
+   - Nota sobre seguridad: la petición AJAX que `formularioTransacciones.js` realiza es POST con JSON; si el endpoint
+     del servidor aplica validación antiforgery, el token debe enviarse desde JavaScript (p. ej. en una cabecera).
+   - Si ModelState contiene errores tras un POST, el controlador re-renderiza esta vista con el ViewModel y los Tag Helpers
+     mostrarán los mensajes correspondientes en los `asp-validation-for` y en `asp-validation-summary`.
+*@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/formularioTransacciones.js"></script>
@@ -60,3 +73,11 @@
         });
     </script>
 }
+@* ===========================
+   Observaciones y oportunidades de mejora
+   ===========================
+   - Enviar (si procede) el token antiforgery en peticiones AJAX POST desde `formularioTransacciones.js` si el servidor valida antiforgery.
+   - Asegurar que `Model.Categorias` y `Model.Cuentas` estén inicializadas en el GET para evitar selects vacíos tras errores de validación.
+   - Considerar deshabilitar el botón "Enviar" mientras se procesa el POST para evitar envíos duplicados.
+   - Para internacionalización/formato de números y fechas, usar helpers de localización o `DisplayTemplates`.
+*@

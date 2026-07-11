@@ -4,6 +4,15 @@ using Microsoft.Data.SqlClient;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación concreta de <see cref="IRepositorioCuentas"/> que usa Dapper y <see cref="SqlConnection"/> para acceder a SQL Server.
+    /// </summary>
+    /// <remarks>
+    /// - Ejecuta consultas parametrizadas mediante Dapper para evitar inyección SQL.
+    /// - Realiza las consultas propias del dominio (cuentas) y devuelve modelos que usan los controladores y servicios.
+    /// - No depende de Entity Framework Core; si se deseara usar EF Core habría que adaptar las operaciones a un <c>DbContext</c>.
+    /// - Este repositorio no forma parte del subsistema de Identity: su responsabilidad es la persistencia de datos de dominio (cuentas).
+    /// </remarks>
     public interface IRepositorioCuentas
     {
         Task Actualizar(CuentaCreacionViewModel cuentaVM);

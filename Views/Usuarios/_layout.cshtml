@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@* 
+    Layout específico para las vistas del área/feature "Usuarios".
+    Propósito: proporcionar la estructura HTML común (head, navbar, contenedor principal y bloques de scripts)
+    para las vistas relacionadas con la gestión de usuarios (login, registro, recuperación de contraseña, etc.).
+    - Incluye las dependencias CSS principales (Bootstrap, estilos de la aplicación).
+    - Renderiza un partial `_LinksLogin` que centraliza los enlaces/acciones de autenticación.
+    - Carga los scripts en la parte inferior y expone la sección `Scripts` para que las vistas puedan inyectar JS adicional.
+    - Este layout está pensado para páginas de UI (no API) y asume la disponibilidad de Bootstrap y jQuery.
+*@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />

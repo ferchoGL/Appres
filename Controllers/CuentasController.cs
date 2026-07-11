@@ -7,6 +7,19 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Appres.Controllers
 {
+    /// <summary>
+    /// Controlador responsable de las operaciones CRUD sobre las cuentas del usuario autenticado.
+    /// </summary>
+    /// <remarks>
+    /// - Todas las acciones requieren autenticación gracias al atributo <see cref="AuthorizeAttribute"/> aplicado a la clase.
+    /// - Obtiene el identificador del usuario actual mediante <see cref="IUsuariosService"/>, que lee las claims del
+    ///   <c>HttpContext</c>. 
+    /// - La persistencia y consultas de cuentas se realizan a través de <see cref="IRepositorioCuentas"/> y
+    ///   <see cref="IRepositorioTipoCuentas"/>; estos repositorios son independientes de Identity y se encargan
+    ///   exclusivamente de datos de dominio (cuentas, tipos de cuenta, transacciones, etc.).
+    /// - En esta solución el UserStore personalizado es <c>UsuarioStored</c>, que conecta ASP.NET Core Identity con 
+    /// la capa de persistencia (implementada por <see cref="IRepositorioUsuarios"/>). 
+    /// </remarks>
     [Authorize]
     public class CuentasController : Controller
     {

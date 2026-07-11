@@ -3,63 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\services\\usuariostored.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:services\\usuariostored.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\categorias\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\categorias\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\models\\registroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:models\\registroviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\shared\\_paginacion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\shared\\_paginacion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\services\\repositoriousuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:services\\repositoriousuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\models\\paginacionrespuesta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:models\\paginacionrespuesta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\usuarios\\recuperar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\usuarios\\recuperar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\categorias\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\categorias\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\models\\recuperarviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:models\\recuperarviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\categorias\\borrar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\categorias\\borrar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\usuarios\\passwordcambiado.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\usuarios\\passwordcambiado.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\SWIFT 3\\AppData\\Roaming\\Microsoft\\UserSecrets\\295e784b-5d1b-40ec-8509-49e61c3013e3\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\models\\recuperarpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:models\\recuperarpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\usuarios\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\usuarios\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\services\\servicioemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:services\\servicioemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\usuarios\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\usuarios\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\models\\tipocuentamodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:models\\tipocuentamodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|c:\\users\\swift 3\\source\\asp.net core\\appres\\views\\categorias\\crear.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5320DF9D-ED90-4A83-ABA9-F0DDAB752065}|Appres.csproj|solutionrelative:views\\categorias\\crear.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -69,20 +38,20 @@
       "DocumentGroups": [
         {
           "DockedHeight": 16,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "secrets.json",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\AppData\\Roaming\\Microsoft\\UserSecrets\\295e784b-5d1b-40ec-8509-49e61c3013e3\\secrets.json",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\295e784b-5d1b-40ec-8509-49e61c3013e3\\secrets.json",
-              "ToolTip": "C:\\Users\\SWIFT 3\\AppData\\Roaming\\Microsoft\\UserSecrets\\295e784b-5d1b-40ec-8509-49e61c3013e3\\secrets.json",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\295e784b-5d1b-40ec-8509-49e61c3013e3\\secrets.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-01T18:40:16.768Z",
-              "IsPinned": true
+              "DocumentIndex": 2,
+              "Title": "PaginacionRespuesta.cs",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\PaginacionRespuesta.cs",
+              "RelativeDocumentMoniker": "Models\\PaginacionRespuesta.cs",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\PaginacionRespuesta.cs",
+              "RelativeToolTip": "Models\\PaginacionRespuesta.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-10T17:15:17.565Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Bookmark",
@@ -99,174 +68,80 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "RegistroViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RegistroViewModel.cs",
-              "RelativeDocumentMoniker": "Models\\RegistroViewModel.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RegistroViewModel.cs",
-              "RelativeToolTip": "Models\\RegistroViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-02T23:18:32.262Z",
+              "Title": "_Paginacion.cshtml",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Shared\\_Paginacion.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Paginacion.cshtml",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Shared\\_Paginacion.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Paginacion.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-10T17:18:34.497Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UsuarioStored.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\UsuarioStored.cs",
-              "RelativeDocumentMoniker": "Services\\UsuarioStored.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\UsuarioStored.cs",
-              "RelativeToolTip": "Services\\UsuarioStored.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-01T19:23:46.145Z",
+              "DocumentIndex": 4,
+              "Title": "Editar.cshtml",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Editar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Categorias\\Editar.cshtml",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Editar.cshtml",
+              "RelativeToolTip": "Views\\Categorias\\Editar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-10T17:14:27.491Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RepositorioUsuarios.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\RepositorioUsuarios.cs",
-              "RelativeDocumentMoniker": "Services\\RepositorioUsuarios.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\RepositorioUsuarios.cs",
-              "RelativeToolTip": "Services\\RepositorioUsuarios.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-01T19:21:05.661Z",
+              "DocumentIndex": 5,
+              "Title": "Borrar.cshtml",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Borrar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Categorias\\Borrar.cshtml",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Borrar.cshtml",
+              "RelativeToolTip": "Views\\Categorias\\Borrar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-10T17:14:24.318Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "PasswordCambiado.cshtml",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\PasswordCambiado.cshtml",
-              "RelativeDocumentMoniker": "Views\\Usuarios\\PasswordCambiado.cshtml",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\PasswordCambiado.cshtml",
-              "RelativeToolTip": "Views\\Usuarios\\PasswordCambiado.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAA==",
+              "Title": "Crear.cshtml",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Crear.cshtml",
+              "RelativeDocumentMoniker": "Views\\Categorias\\Crear.cshtml",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Crear.cshtml",
+              "RelativeToolTip": "Views\\Categorias\\Crear.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-01T19:19:22.133Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Recuperar.cshtml",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\Recuperar.cshtml",
-              "RelativeDocumentMoniker": "Views\\Usuarios\\Recuperar.cshtml",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\Recuperar.cshtml",
-              "RelativeToolTip": "Views\\Usuarios\\Recuperar.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-01T19:14:19.553Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "RecuperarViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RecuperarViewModel.cs",
-              "RelativeDocumentMoniker": "Models\\RecuperarViewModel.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RecuperarViewModel.cs",
-              "RelativeToolTip": "Models\\RecuperarViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-01T19:03:33.95Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\Login.cshtml",
-              "RelativeDocumentMoniker": "Views\\Usuarios\\Login.cshtml",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\Login.cshtml",
-              "RelativeToolTip": "Views\\Usuarios\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-01T18:52:31.271Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "RecuperarPasswordViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RecuperarPasswordViewModel.cs",
-              "RelativeDocumentMoniker": "Models\\RecuperarPasswordViewModel.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\RecuperarPasswordViewModel.cs",
-              "RelativeToolTip": "Models\\RecuperarPasswordViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-01T18:18:32.497Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "RecuperarPassword.cshtml",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\RecuperarPassword.cshtml",
-              "RelativeDocumentMoniker": "Views\\Usuarios\\RecuperarPassword.cshtml",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Usuarios\\RecuperarPassword.cshtml",
-              "RelativeToolTip": "Views\\Usuarios\\RecuperarPassword.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-30T00:54:39.447Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "UsuariosController.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Controllers\\UsuariosController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UsuariosController.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Controllers\\UsuariosController.cs",
-              "RelativeToolTip": "Controllers\\UsuariosController.cs",
-              "ViewState": "AgIAAJAAAAAAAAAAAAAowKkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-30T00:31:15.348Z",
+              "WhenOpened": "2026-07-10T17:14:16.593Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-30T00:37:49.195Z"
+              "DocumentIndex": 3,
+              "Title": "CategoriasController.cs",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Controllers\\CategoriasController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CategoriasController.cs",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Controllers\\CategoriasController.cs",
+              "RelativeToolTip": "Controllers\\CategoriasController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADEAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-10T17:10:07.099Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ServicioEmail.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\ServicioEmail.cs",
-              "RelativeDocumentMoniker": "Services\\ServicioEmail.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Services\\ServicioEmail.cs",
-              "RelativeToolTip": "Services\\ServicioEmail.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAACQAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-30T00:34:50.879Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAACYAAAA/AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-30T00:33:48.355Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "TipoCuentaModel.cs",
-              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\TipoCuentaModel.cs",
-              "RelativeDocumentMoniker": "Models\\TipoCuentaModel.cs",
-              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Models\\TipoCuentaModel.cs",
-              "RelativeToolTip": "Models\\TipoCuentaModel.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAABlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-30T00:25:22.735Z"
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Categorias\\Index.cshtml",
+              "ToolTip": "C:\\Users\\SWIFT 3\\source\\ASP.NET CORE\\Appres\\Views\\Categorias\\Index.cshtml",
+              "RelativeToolTip": "Views\\Categorias\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-10T16:54:38.796Z",
+              "EditorCaption": ""
             }
           ]
         }

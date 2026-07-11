@@ -2,6 +2,18 @@
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Personalización de los mensajes de error que produce ASP.NET Core Identity.
+    /// </summary>
+    /// <remarks>
+    /// Identity utiliza instancias de <c>IdentityErrorDescriber</c> para generar los mensajes que se incluyen
+    /// en los resultados de operaciones de <c>UserManager</c>, <c>SignInManager</c> y otras APIs de Identity
+    /// (por ejemplo cuando <c>UserManager.CreateAsync</c> devuelve <c>IdentityResult</c> con errores).
+    ///
+    /// Esta clase sobreescribe los descriptores por defecto para ofrecer mensajes en español y con un texto
+    /// adaptado a la aplicación. Para que Identity use estos mensajes personalizados, la implementación debe
+    /// registrarse en DI (por ejemplo al configurar Identity en <c>Program.cs</c> o <c>Startup.cs</c>).
+    /// </remarks>
     public class MensajesErrorIdentity : IdentityErrorDescriber
     {
         public override IdentityError DefaultError() { return new IdentityError { Code = nameof(DefaultError), Description = $"Ha ocurrido un error." }; }

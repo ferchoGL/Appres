@@ -12,6 +12,14 @@ using System.Threading.Tasks;
 
 namespace Appres.Controllers
 {
+    /// <summary>
+    /// Controlador encargado de generar vistas y exportaciones relacionadas con las transacciones del usuario autenticado.
+    /// </summary>
+    /// <remarks>
+    /// - Todas las acciones requieren un usuario autenticado gracias al atributo <see cref="AuthorizeAttribute"/>.
+    /// - Los repositorios (por ejemplo <see cref="IRepositorioTransacciones"/>, <see cref="IRepositorioCuentas"/>)
+    ///   son responsables de la persistencia de datos de dominio y no dependen directamente de Identity.
+    /// </remarks>
     [Authorize]
     public class TransaccionesController : Controller
     {
@@ -47,6 +55,9 @@ namespace Appres.Controllers
             }
         }
 
+        /// <summary>
+        /// Muestra el reporte diario de transacciones para un mes y año concretos.
+        /// </summary>
         public async Task<IActionResult> Index(int mes, int año)
         {
             var usuarioId = UsuariosService.ObtenerUsuarioId();
@@ -84,7 +95,7 @@ namespace Appres.Controllers
                 var fechaFin = new DateTime(año, mes, semanasCorrespondiente[i].Last());
                 var semanaCorrespondiente = transaccionesAgrupadas.FirstOrDefault(x => x.Semana == semana);
 
-                if(semanaCorrespondiente is null)
+                if (semanaCorrespondiente is null)
                 {
                     transaccionesAgrupadas.Add(new ReporteSemanalModel()
                     {
@@ -119,17 +130,18 @@ namespace Appres.Controllers
             }
 
             var transacciones = await RepositorioTransacciones.ObtenerTransaccionesPorMes(usuarioId, año);
-            var transaccionesAgrupadas = transacciones.GroupBy(x => x.Mes).Select(x => new ReporteMensualModel() {
-            Mes = x.Key,
-            Ingresos = x.Where(x => x.TipoTransaccionId == TipoOperacionModel.Ingreso).Select(x => x.Monto).FirstOrDefault(),
-            Gastos = x.Where(x => x.TipoTransaccionId == TipoOperacionModel.Gasto).Select(x => x.Monto).FirstOrDefault()
+            var transaccionesAgrupadas = transacciones.GroupBy(x => x.Mes).Select(x => new ReporteMensualModel()
+            {
+                Mes = x.Key,
+                Ingresos = x.Where(x => x.TipoTransaccionId == TipoOperacionModel.Ingreso).Select(x => x.Monto).FirstOrDefault(),
+                Gastos = x.Where(x => x.TipoTransaccionId == TipoOperacionModel.Gasto).Select(x => x.Monto).FirstOrDefault()
             }).ToList();
 
             for (int mes = 1; mes <= 12; mes++)
             {
                 var transaccion = transaccionesAgrupadas.FirstOrDefault(x => x.Mes == mes);
                 var fechaReferencia = new DateTime(año, mes, 1);
-                if(transaccion is null)
+                if (transaccion is null)
                 {
                     transaccionesAgrupadas.Add(new ReporteMensualModel()
                     {
@@ -192,7 +204,13 @@ namespace Appres.Controllers
 
         }
 
-        //Se puede mover a un servicio
+        /// <summary>
+        /// Genera un <see cref="FileResult"/> con el contenido Excel para las transacciones proporcionadas.
+        /// </summary>
+        /// <remarks>
+        /// - Esta lógica puede extraerse a un servicio si se desea reutilizar o aislar la generación de archivos.
+        /// - Utiliza ClosedXML para crear un workbook a partir de un DataTable.
+        /// </remarks>
         private FileResult GenerarExcel(string nombreArchivo, IEnumerable<TransaccionModel> transacciones)
         {
             DataTable dataTable = new DataTable("Transacciones");
@@ -206,7 +224,7 @@ namespace Appres.Controllers
                 new DataColumn("Ingreso / Gasto")
             });
 
-            foreach( var transaccion in transacciones)
+            foreach (var transaccion in transacciones)
             {
                 dataTable.Rows.Add(transaccion.FechaTransaccion,
                     transaccion.Cuenta,
@@ -228,7 +246,10 @@ namespace Appres.Controllers
             }
         }
 
-
+        /// <summary>
+        /// Devuelve transacciones en formato apto para el calendario entre dos fechas.
+        /// </summary>
+        /// <returns>JSON con los eventos del calendario.</returns>
         public IActionResult Calendario()
         {
             return View();
@@ -278,6 +299,9 @@ namespace Appres.Controllers
             return categorias.Select(x => new SelectListItem(x.Nombre, x.Id.ToString()));
         }
 
+        /// <summary>
+        /// Endpoint que devuelve las categorías para el tipo de operación enviado (usado por AJAX).
+        /// </summary>
         [HttpPost]
         public async Task<IActionResult> ObtenerCategorias([FromBody] TipoOperacionModel tipoOperacion)
         {
@@ -286,6 +310,13 @@ namespace Appres.Controllers
             return Ok(categorias);
         }
 
+        /// <summary>
+        /// Crea una nueva transacción validando cuentas y categorías pertenezcan al usuario autenticado.
+        /// </summary>
+        /// <remarks>
+        /// - Convierte el monto a negativo para gastos antes de persistir.
+        /// - Verifica existencia de la cuenta y categoría asociadas al usuario para prevenir acciones sobre recursos de otros usuarios.
+        /// </remarks>
         [HttpPost]
         public async Task<IActionResult> Crear(TransaccionViewModel model)
         {

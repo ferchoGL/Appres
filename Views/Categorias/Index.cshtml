@@ -2,7 +2,13 @@
 @{
     ViewData["Title"] = "Categorias";
 }
-
+@* 
+    Vista: Índice de categorías
+    Propósito: presentar al usuario autenticado las categorías que le pertenecen, permitir crear/editar/borrar
+    y controlar la paginación/dimensión de página.
+    Modelo esperado: `PaginacionRespuesta<CategoriaModel>` — contiene `Elementos` (las categorías paginadas), 
+    `Pagina`, `RecordsPorPagina`, `CantidadTotalRecords`, `CantidadTotalPaginas` y `BaseURL`.
+*@
 <h1>Categorias</h1>
 <h5>Nos permite identificar de donde vienen nuestros ingresos y en que lo gastamos.</h5>
 
@@ -47,11 +53,21 @@
 <h3>Cantidad de categorias: @Model.CantidadTotalRecords</h3>
 <h3>Cantidad de paginas: @Model.CantidadTotalPaginas</h3>
 
+
+@* ===========================
+   Scripts
+   ===========================
+   - Lógica cliente responsable de actualizar la dimensión de página.
+   - Cuando cambia `#cantidadRecords` se redirige construyendo una URL con querystring:
+     `/Categorias/Index/?pagina=1&recordsPorPagina={valor}`.
+   - Se usa `location.href` (GET) para cargar la página con los nuevos parámetros; no hay envío de formularios ni
+     necesidad de token antiforgery en esta interacción concreta porque es una navegación GET.
+*@
 @section Scripts{
     <script>
         $('#cantidadRecords').change(function(){
             const recordsPorPagina = $(this).val();
-            location.href = `/Categorias/Index/?pagina=1&recordsPorPagina=${recordsPorPagina}`;
+            location.href ='@Model.BaseURL?pagina=1&recordsPorPagina=' + recordsPorPagina;
         })
     </script>
 }

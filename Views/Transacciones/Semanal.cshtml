@@ -13,10 +13,32 @@
                 Total = Model.Total
             };
 }
+@* ===========================
+   Submenu y navegación
+   ===========================
+   - `_Submenu` indica la sección activa de reportes (parcial reutilizable).
+   - `_NavegacionTransacciones` recibe `Model.FechaReferencia` para construir controles de navegación (mes anterior/siguiente).
+   - `_ResumenMontos` muestra los totales agregados (ingresos/gastos/total) calculados arriba en `modeloMontos`.
+   - Separar estas responsabilidades en partials mantiene la vista legible y favorece la reutilización.
+*@
 <partial name="_Submenu" model="SubMenuTransaccionesModel.Semanal" />
 <partial name="_NavegacionTransacciones" model="Model.FechaReferencia" />
 <partial name="_ResumenMontos" model="@modeloMontos" />
 
+@* ===========================
+   Tabla de semanas
+   ===========================
+   - Itera `Model.TransaccionesPorSemana` ordenada por número de semana descendente.
+   - Cada fila muestra:
+       * Un enlace que redirige a la vista diaria (`Index`) pasando `año` y `mes` como parámetros de ruta.
+         - El Tag Helper `asp-action="Index"` genera la URL relativa a la acción `Index` del controlador actual.
+         - `asp-route-año` y `asp-route-mes` inyectan los parámetros en la querystring/ruta según la configuración de rutas.
+       * Totales de `Ingresos` y `Gastos` por semana.
+   - Observaciones:
+       * El formato de fecha se controla con `FormatearFecha` localmente; para internacionalización considere usar cultura del usuario.
+       * Los montos se muestran sin formato numérico; para consistencia visual es recomendable aplicar un formato (p. ej. `ToString("N")`) o usar templates de display.
+       * Asegúrese de que `Model.TransaccionesPorSemana` esté inicializado (al menos vacío) por el controlador para evitar null references.
+*@
 <table class="table">
     <thead>
         <tr>

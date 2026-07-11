@@ -4,6 +4,15 @@ using Microsoft.Data.SqlClient;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación <see cref="IRepositorioCategorias"/> que usa Dapper y <see cref="SqlConnection"/> para acceder a SQL Server.
+    /// </summary>
+    /// <remarks>
+    /// - Ejecuta consultas parametrizadas con Dapper para evitar inyección SQL.
+    /// - Gestiona la paginación en la consulta de categorías mediante cláusulas OFFSET/FETCH.
+    /// - No depende de Entity Framework Core; si se quisiera usar EF Core habría que reescribir estas operaciones sobre un DbContext.
+    /// - Este repositorio no forma parte de ASP.NET Core Identity: su responsabilidad es la persistencia de datos de dominio (categorías).
+    /// </remarks>
     public interface IRepositorioCategorias
     {
         Task Actualizar(CategoriaModel categoria);

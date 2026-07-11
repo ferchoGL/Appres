@@ -3,6 +3,23 @@ using System.Net.Mail;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación simple de <see cref="IServicioEmail"/> que utiliza <see cref="SmtpClient"/> para enviar mensajes.
+    /// </summary>
+    /// <remarks>
+    /// - Lee la configuración SMTP desde <see cref="IConfiguration"/> (se esperan las claves:
+    ///   <c>CONFIGURACIONES_EMAIL:EMAIL</c>, <c>CONFIGURACIONES_EMAIL:PASSWORD</c>,
+    ///   <c>CONFIGURACIONES_EMAIL:HOST</c> y <c>CONFIGURACIONES_EMAIL:PUERTO</c>).
+    /// - No gestiona reintentos ni colas; la llamada a <see cref="EnviarEmailCambioPassword"/> delega directamente
+    ///   en <see cref="SmtpClient.SendMailAsync"/>, por lo que cualquier excepción que lance el cliente SMTP
+    ///   (p. ej. <c>SmtpException</c>) se propagará a quien invoque el método.
+    /// - En escenarios productivos puede ser preferible usar un servicio de envío asíncrono o externalizar esta responsabilidad
+    ///   a un proveedor especializado (SendGrid, Mailgun, etc.).
+    /// - Este servicio se utiliza por ejemplo en <c>UsuariosController.RecuperarPassword</c> para enviar el enlace
+    ///   de recuperación generado tras invocar <c>UserManager.GeneratePasswordResetTokenAsync</c>.
+    /// - ASP.NET Core Identity es quien genera el token de restablecimiento y valida dicho token cuando el usuario intenta
+    ///   restablecer la contraseña; <see cref="ServicioEmail"/> sólo entrega el enlace al usuario final.
+    /// </remarks>
     public interface IServicioEmail
     {
         Task EnviarEmailCambioPassword(string receptor, string enlace);

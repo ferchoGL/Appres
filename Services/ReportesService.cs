@@ -3,6 +3,16 @@ using System.Web.Mvc;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación del servicio de reportes que combina consultas a repositorios para construir modelos
+    /// consumibles por las vistas (diario, semanal, mensual) y prepara metadatos de navegación.
+    /// </summary>
+    /// <remarks>
+    /// - Este servicio actúa como capa de orquestación entre los repositorios de dominio (<see cref="IRepositorioTransacciones"/>,
+    ///   <see cref="IRepositorioCuentas"/>) y los controladores que presentan reportes.
+    /// - No realiza validación de permisos por sí mismo; asume que los controladores han obtenido el <c>usuarioId</c>
+    ///   adecuado (vía <see cref="IUsuariosService"/>) antes de invocar sus métodos. Los repositorios filtran por ese usuario.
+    /// </remarks>
     public interface IReportesService
     {
         Task<ReporteTransaccionesModel> ObtenerReportePorDia(int mes, int año, int usuarioId, dynamic ViewBag);

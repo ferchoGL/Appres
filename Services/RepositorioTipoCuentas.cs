@@ -4,6 +4,15 @@ using Microsoft.Data.SqlClient;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Implementación de <see cref="IRepositorioTipoCuentas"/> que usa Dapper y <see cref="SqlConnection"/> para acceder a SQL Server.
+    /// </summary>
+    /// <remarks>
+    /// - Ejecuta consultas y procedimientos almacenados usando Dapper.
+    /// - Gestiona la persistencia de tipos de cuenta; no forma parte del subsistema de ASP.NET Core Identity.
+    /// - La separación entre repositorios de dominio (como este) y el subsistema de identidad permite que
+    ///   la lógica de negocio quede desacoplada de la gestión de credenciales y usuarios.
+    /// </remarks>
     public interface IRepositorioTipoCuentas
     {
         Task Actualizar(TipoCuentaModel tipoCuenta);

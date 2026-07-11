@@ -4,6 +4,14 @@ using Microsoft.Data.SqlClient;
 
 namespace Appres.Services
 {
+    /// <summary>
+    /// Contrato de la capa de acceso a datos para operaciones básicas sobre usuarios.
+    /// </summary>
+    /// <remarks>
+    /// Esta interfaz define las operaciones mínimas que el <see cref="UsuarioStored"/> (UserStore personalizado)
+    /// utiliza para persistir y recuperar información de usuario. Su implementación usa Dapper + <see cref="SqlConnection"/>
+    /// para ejecutar consultas/directivas T-SQL.
+    /// </remarks>
     public interface IRepositorioUsuarios
     {
         Task ActualizarContraseña(UsuarioModel usuario);

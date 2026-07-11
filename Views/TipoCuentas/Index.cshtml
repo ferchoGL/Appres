@@ -1,4 +1,11 @@
-﻿@model IEnumerable<TipoCuentaModel>
+﻿@* 
+    Flujo MVC:
+    - `TipoCuentasController.Index` obtiene los tipos desde `IRepositorioTipoCuentas` y los pasa a esta vista.
+    - La reordenación en cliente envía una petición POST a la acción `Ordenar` del mismo controlador,
+      que valida que esos ids pertenecen al usuario y persiste el nuevo orden.
+*@
+
+@model IEnumerable<TipoCuentaModel>
 @{
     ViewData["Title"] = "Tipos de Cuentas";
 }
@@ -30,11 +37,27 @@
     </tbody>
 </table>
 
+@* ===========================
+   Scripts: reordenación y envío al servidor
+   ===========================
+   - Dependencias: jQuery y jQuery UI (.sortable). Asegurarse de que ambas bibliotecas están cargadas antes de este script.
+   - Flujo:
+     1) El usuario arrastra y suelta filas en `#reordenable`.
+     2) Al evento `stop` se obtiene la secuencia de ids desde los inputs ocultos `.ids`.
+     3) Se envía un POST JSON a la acción `Ordenar` cuyo URL se obtiene con `@Url.Action("Ordenar")`.
+     4) El servidor valida que esos ids pertenecen al usuario y persiste el nuevo orden via `IRepositorioTipoCuentas.Ordernar`.
+   - Seguridad: la petición POST envía JSON; si el servidor requiere antiforgery (ValidateAntiForgeryToken) habría que enviar el token
+     en la cabecera de la petición fetch. Actualmente la acción `Ordenar` del controlador no muestra validación antiforgery explícita,
+     pero es una consideración relevante.
+   - Mejora UX: sería útil manejar errores de red y deshabilitar la UI mientras se realiza la petición para evitar reenvíos.
+*@
+
 @section Scripts {
     <script>
         const urlOrdenar = '@Url.Action("Ordenar")';
 
         $(function(){
+            // Inicializa jQuery UI sortable sobre el tbody para permitir reordenación por arrastrar/soltar.
             $("#reordenable").sortable({
                 stop : async function(e, ui){
                     await actualizarOrdenes();
@@ -46,7 +69,7 @@
                 await enviarIdsBackEnd(ids);
             };
 
-
+            // Obtiene el array de ids en el orden actual leyendo los inputs ocultos `.ids`.
             function obtenerIdsDeElementos(){
                 const ids = $(".ids").map(function(){
                     return $(this).val();
@@ -54,6 +77,8 @@
                 return ids;
             };
 
+            // Envía los ids al servidor en formato JSON mediante fetch POST.
+            // Nota: actualmente no se maneja la respuesta ni errores; considerar agregar manejo de errores y feedback al usuario.
             async function enviarIdsBackEnd(ids){
                 var data = JSON.stringify(ids);
                 await fetch(urlOrdenar,{
